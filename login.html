@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Login - Course Scheduler</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-box">
+            <div class="glow-effect"></div>
+            <h1>📚 Course Scheduler</h1>
+            <p class="subtitle">Student Portal</p>
+            
+            <form id="loginForm">
+                <div class="input-group">
+                    <label for="referenceNumber">Reference Number</label>
+                    <input 
+                        type="text" 
+                        id="referenceNumber" 
+                        name="referenceNumber" 
+                        placeholder="250XXXXX"
+                        required
+                        autocomplete="off"
+                        maxlength="8"
+                        pattern="^250\d{5}$"
+                    />
+                    <div class="input-glow"></div>
+                </div>
+                
+                <button type="submit" class="btn-login">
+                    <span>Login</span>
+                    <div class="btn-glow"></div>
+                </button>
+            </form>
+            
+            <div id="errorMessage" class="error-message"></div>
+            <div id="successMessage" class="success-message"></div>
+        </div>
+        
+        <div class="credit">
+            Built by <span class="credit-name">Dhivakar</span>
+        </div>
+    </div>
+    
+    <script src="login.js"></script>
+</body>
+</html>
+

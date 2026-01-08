@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Scheduler</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Check authentication -->
+    <script>
+        // Check if user is logged in
+        if (!sessionStorage.getItem('referenceNumber') && !localStorage.getItem('referenceNumber')) {
+            window.location.href = 'login.html';
+        }
+    </script>
+    
+    <div class="container">
+        <header>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+            <h1>📚 Course Scheduler</h1>
+            <p>Enter course details and generate conflict-free schedules</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Input Section -->
+            <section class="input-section">
+                <h2>Course Details Input</h2>
+                <textarea id="previewBox" placeholder="Paste your course details here...&#10;&#10;Example format:&#10;Course Name: 3 credits&#10;Section, Department - Mentor Name&#10;Date: DD-MM-YYYY to DD-MM-YYYY&#10;Day: HH:MM - HH:MM HH:MM - HH:MM"></textarea>
+                <div class="button-group">
+                    <button id="loadSampleBtn" class="btn btn-secondary">Load Sample Data</button>
+                    <button id="parseBtn" class="btn btn-primary">Parse & Analyze</button>
+                </div>
+            </section>
+
+            <!-- Parsed Data Summary -->
+            <section class="summary-section" id="summarySection" style="display: none;">
+                <h2>Parsed Courses Summary</h2>
+                <div id="summaryContent"></div>
+            </section>
+
+            <!-- Filters Section -->
+            <section class="filters-section">
+                <h2>Filters</h2>
+                <div id="totalCreditsDisplay" class="total-credits-display" style="display: none;">
+                    <span class="credits-label">Total Credits Selected:</span>
+                    <span class="credits-value" id="totalCreditsValue">0</span>
+                </div>
+                <div class="filters-grid">
+                    <div class="filter-group">
+                        <h3>Course Selection</h3>
+                        <div id="courseFilter" class="checkbox-group"></div>
+                    </div>
+                    <div class="filter-group">
+                        <h3>Day Selection for holiday</h3>
+                        <div id="dayFilter" class="checkbox-group"></div>
+                    </div>
+                    <div class="filter-group">
+                        <h3>Mentor Selection</h3>
+                        <div id="mentorFilter" class="checkbox-group"></div>
+                    </div>
+                </div>
+                <button id="generateBtn" class="btn btn-secondary">Generate Schedules</button>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section">
+                <h2>Schedule Results</h2>
+                <div id="resultsContainer"></div>
+            </section>
+        </div>
+        
+        <div class="credit-footer">
+            Built by <span class="credit-name">Dhivakar</span>
+        </div>
+    </div>
+
+    <script>
+        function logout() {
+            sessionStorage.removeItem('referenceNumber');
+            sessionStorage.removeItem('studentId');
+            localStorage.removeItem('referenceNumber');
+            window.location.href = 'login.html';
+        }
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
+
